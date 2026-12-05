@@ -12,8 +12,8 @@ form{display:flex;gap:8px}form input{flex:1;font-size:16px}
 <div class="card" style="padding:0"><div id="ms" aria-live="polite"></div></div><div id="sg"></div>
 <form id="f"><input id="i" autocomplete="off" placeholder="Ex.: quero 2 chaveiros, um vazo, peça personalizada…" aria-label="Mensagem"><button class="p">Enviar</button></form></main>
 <script>shell('pedido');
-// TODO(Ronaldo): preencher com o número do WhatsApp da loja, só números com DDD, ex.: '5531999998888'. Enquanto estiver vazio, aparece só o texto "Chame no WhatsApp da loja".
-const WHATSAPP_LOJA='';
+// WhatsApp da loja: 31 98865-9584 (5531988659584).
+const WHATSAPP_LOJA='5531988659584';
 if(WHATSAPP_LOJA){const w=$('#wa');if(w)w.innerHTML=`<b>💬 Fale no WhatsApp</b><small><a href="https://wa.me/${WHATSAPP_LOJA}" target="_blank" rel="noopener">Chamar no WhatsApp da loja</a> para pedir ou tirar dúvidas.</small>`}
 const U=getUser(),N={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,dez:10};
 let S='start',cart=[],cur=null,cust=null,total=0,nome='',tel='';
