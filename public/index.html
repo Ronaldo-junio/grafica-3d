@@ -18,8 +18,8 @@
 <div class="bar" id="cats"></div><div class="g" id="g"></div><p id="vz" hidden>Nada encontrado. <a href="pedido.html">Descreva o que precisa no chat de pedidos</a> e fazemos sob medida.</p>
 <footer class="card ft"><b>Gráfica3D — Sete Lagoas, Jardim Europa</b><br>Pagamento via Pix ou dinheiro na entrega pessoal · Prazo conforme a encomenda · Peças sob medida sob orçamento.<br>Como pedir: escolha o produto, toque em “Pedir” e finalize no chat. Não trabalhamos com frete: a entrega é pessoal, combinada pelo WhatsApp.</footer></main>
 <script>shell('loja');
-// TODO(Ronaldo): preencher com o número do WhatsApp da loja, só números com DDD, ex.: '5531999998888'. Enquanto estiver vazio, aparece só o texto "Chame no WhatsApp da loja".
-const WHATSAPP_LOJA='';
+// WhatsApp da loja: 31 98865-9584 (5531988659584).
+const WHATSAPP_LOJA='5531988659584';
 if(WHATSAPP_LOJA){const w=$('#wa');if(w)w.innerHTML=`<b>💬 Fale no WhatsApp</b><small><a href="https://wa.me/${WHATSAPP_LOJA}" target="_blank" rel="noopener">Chamar no WhatsApp da loja</a> para pedir ou tirar dúvidas.</small>`}
 let cat='Todos';const cs=['Todos',...new Set(DB.prod.map(p=>p.cat))];
 // Padroniza só a exibição do nome (capitaliza cada palavra, sem mudar o dado salvo): "dragao banguela" vira "Dragao Banguela".
