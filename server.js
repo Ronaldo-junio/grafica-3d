@@ -91,6 +91,7 @@ async function api(req,res,u,ip){
  if(p.startsWith('/api/admin')){
   if(!PIN)return J(res,503,{erro:'Defina a variável ADMIN_PIN no Render.'});
   if(recent('a'+ip,9e5).length>=10)return J(res,429,{erro:'Muitas tentativas. Aguarde 15 minutos.'});
+  if(req.method=='POST'&&p=='/api/admin/login-conta'){const u=userOf(req);if(!u||u.tel!=='31988659584')return J(res,401,{erro:'Entre na sua conta.'});return J(res,200,{token:mkTok('a','admin',30,pinTag())})}
   if(req.method=='POST'&&p=='/api/admin/login'){const b0=await rd(req);if(!crypto.timingSafeEqual(h(b0.pin||''),h(PIN))){mark('a'+ip);return J(res,401,{erro:'PIN incorreto'})}return J(res,200,{token:mkTok('a','admin',30,pinTag())})}
   const xp=String(req.headers['x-pin']||''),vt=vfTok(xp,'a');
   if(!((vt&&vt.extra==pinTag())||crypto.timingSafeEqual(h(xp),h(PIN)))){if(!/^[\w-]+\.[\w-]+$/.test(xp))mark('a'+ip);return J(res,401,{erro:'PIN incorreto'})}
