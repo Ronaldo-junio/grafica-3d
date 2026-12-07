@@ -93,7 +93,9 @@ function responder(t){
   return {txt:'Não sei responder isso por aqui. Para falar com uma pessoa da loja, chame no WhatsApp — lá a gente resolve rapidinho.',wa:t};
 }
 function init(){
-  if(!window.DB||!document.body)return;
+  // DB é `let` no shared.js: binding léxico global, NÃO window.DB.
+  // Usar window.DB aqui fazia o init desistir e o botão nunca aparecer.
+  if(typeof DB==='undefined'||!DB||!document.body)return;
   var css=document.createElement('style');
   css.textContent=[
     '#g3d-chat-btn{position:fixed;right:16px;bottom:16px;z-index:15;padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--a),var(--v));color:var(--ac);font-weight:700;font-size:15px;box-shadow:0 6px 24px #0009;cursor:pointer}',
