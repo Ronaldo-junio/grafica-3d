@@ -6,7 +6,7 @@
 // mensagem pré-preenchida. Não altera preços, estoque ou produtos.
 (function(){
 if(window.__g3dAtendimento)return;window.__g3dAtendimento=true;
-var WHATSAPP_LOJA='5531988659584';
+var WHATSAPP_LOJA='5531989659584';
 function waLink(assunto){
   var texto='Olá! Vim pelo site da Gráfica3D.'+(assunto?(' '+assunto):'');
   return 'https://wa.me/'+WHATSAPP_LOJA+'?text='+encodeURIComponent(texto);
